@@ -191,7 +191,12 @@
   function renderSearch() {
     const normalize = text => text.toLocaleLowerCase('fr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/['’]/g, ' ');
     const query = normalize($('#search-input').value.trim());
-    const matches = products.filter(product => normalize(`${product.name} ${product.type} ${product.size} ${product.description} ${product.notes.join(' ')}`).includes(query));
+    const words = query.split(/\s+/).filter(Boolean);
+    const matches = products.filter(product => {
+      const fields = [product.name, product.type, product.tag, product.size, product.description, ...product.notes];
+      const text = normalize(fields.join(' '));
+      return words.every(word => text.includes(word));
+    });
     $('#search-results').innerHTML = matches.length ? `${query ? `<p>${matches.length} ${matches.length === 1 ? 'résultat' : 'résultats'}</p>` : '<p>Notre sélection</p>'}${matches.map(product => `<article class="search-result"><a href="#product-${product.id}" data-product="${product.id}" class="search-result-art" aria-label="Voir la fiche de ${product.name}">${productArt(product)}</a><div><h3><a href="#product-${product.id}" data-product="${product.id}">${product.name}</a></h3><p>${money(product.price)} · ${product.size.split(' / ')[0]}</p></div><button class="icon-button" data-add="${product.id}" aria-label="Ajouter au panier · ${product.name}">+</button></article>`).join('')}` : '<p>Aucun résultat. Essayez « huile », « coffret » ou « cuillère ».</p>';
   }
   function checkout() {
