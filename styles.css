@@ -38,3 +38,5 @@
 .field input{font-size:16px}
 }
 @media(max-width:370px){.header-actions{gap:0}.brand-caption{letter-spacing:1px}.header{gap:4px}.brand{gap:3px}}
+
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}

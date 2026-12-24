@@ -95,6 +95,8 @@
     if (sort === 'low') visible.sort((a, b) => a.price - b.price);
     if (sort === 'high') visible.sort((a, b) => b.price - a.price);
     if (sort === 'name') visible.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
+    $('#catalog-count').textContent = products.length;
+    $('#catalog-status').textContent = visible.length + (visible.length === 1 ? ' produit' : ' produits');
     $('#product-grid').innerHTML = visible.map((product, index) => `<article class="product-card" style="animation-delay:${index * 35}ms"><div class="product-visual"><a href="#product-${product.id}" data-product="${product.id}" aria-label="Voir la fiche de ${product.name}">${productArt(product)}</a><span class="product-tag ${index === 0 ? 'green' : ''}">${product.tag}</span><button class="icon-button wishlist ${state.favorites.includes(product.id) ? 'saved' : ''}" data-favorite="${product.id}" aria-label="${state.favorites.includes(product.id) ? 'Retirer des favoris ·' : 'Ajouter aux favoris ·'} ${product.name}" aria-pressed="${state.favorites.includes(product.id)}">${icon('heart')}</button></div><p class="product-type">${product.type}</p><div class="product-title-row"><h3><a href="#product-${product.id}" data-product="${product.id}">${product.name}</a></h3><span class="product-price">${money(product.price)}</span></div><p class="product-description">${product.description}</p><div class="product-bottom"><span class="product-size">${product.size.split(' / ')[0]}</span><button class="add-button" data-add="${product.id}" aria-label="Ajouter au panier · ${product.name}">Ajouter au panier <span aria-hidden="true">+</span></button></div></article>`).join('');
   }
   function setQuantity(id, quantity) {
