@@ -28,6 +28,7 @@
     { id: 'olive-spoon', name: 'Cuillère', type: 'ACCESSOIRE DE CUISINE', category: 'pantry', price: 45, size: '25 cm / Bois d’olivier', tag: 'BOIS D’OLIVIER', tone: 'spoon', description: 'Une cuillère en bois d’olivier pour le service.', details: 'Une cuillère en bois d’olivier pour remuer les sauces et servir les plats. Les veines du bois varient d’une pièce à l’autre. Lavez-la à la main et séchez-la après usage.', notes: ['Bois d’olivier', 'Lavage à la main'] }
   ];
   const byId = id => products.find(product => product.id === id);
+  const maxQuantity = 20;
   const storageKey = 'zitounia-ma-v1';
   let state = { cart: {}, favorites: [] };
   try {
@@ -35,7 +36,7 @@
     if (saved && typeof saved === 'object') {
       products.forEach(product => {
         const quantity = saved.cart?.[product.id];
-        if (Number.isInteger(quantity) && quantity > 0) state.cart[product.id] = Math.min(20, quantity);
+        if (Number.isInteger(quantity) && quantity > 0) state.cart[product.id] = Math.min(maxQuantity, quantity);
       });
       if (Array.isArray(saved.favorites)) state.favorites = [...new Set(saved.favorites.filter(id => byId(id)))];
     }
@@ -95,7 +96,7 @@
   }
   function addToCart(id) {
     if (!byId(id)) return;
-    if ((state.cart[id] || 0) >= 20) { toast('Vous pouvez ajouter jusqu’à 20 unités par article.'); return; }
+    if ((state.cart[id] || 0) >= maxQuantity) { toast('Limite de ' + maxQuantity + ' unités par article.'); return; }
     state.cart[id] = (state.cart[id] || 0) + 1;
     persist();
     renderCart();
@@ -115,7 +116,7 @@
       return;
     }
     $('#cart-summary').hidden = false;
-    $('#cart-items').innerHTML = products.filter(product => state.cart[product.id]).map(product => `<article class="cart-item"><div class="cart-item-art">${productArt(product)}</div><div><h3>${product.name}</h3><p>${product.size}</p><div class="cart-item-meta"><div class="quantity" role="group" aria-label="Quantité de ${product.name}"><button data-quantity="${product.id}" data-change="-1" aria-label="Réduire la quantité de ${product.name}">−</button><span aria-live="polite">${state.cart[product.id]}</span><button data-quantity="${product.id}" data-change="1" ${state.cart[product.id] >= 20 ? 'disabled' : ''} aria-label="Augmenter la quantité de ${product.name}">+</button></div><button class="remove-item" data-remove="${product.id}" aria-label="Retirer ${product.name}">Retirer</button><span class="item-price">${money(product.price * state.cart[product.id])}</span></div></div></article>`).join('');
+    $('#cart-items').innerHTML = products.filter(product => state.cart[product.id]).map(product => `<article class="cart-item"><div class="cart-item-art">${productArt(product)}</div><div><h3>${product.name}</h3><p>${product.size}</p><div class="cart-item-meta"><div class="quantity" role="group" aria-label="Quantité de ${product.name}"><button data-quantity="${product.id}" data-change="-1" aria-label="Réduire la quantité de ${product.name}">−</button><span aria-live="polite">${state.cart[product.id]}</span><button data-quantity="${product.id}" data-change="1" ${state.cart[product.id] >= maxQuantity ? 'disabled' : ''} aria-label="Augmenter la quantité de ${product.name}">+</button></div><button class="remove-item" data-remove="${product.id}" aria-label="Retirer ${product.name}">Retirer</button><span class="item-price">${money(product.price * state.cart[product.id])}</span></div></div></article>`).join('');
     $('#cart-summary').innerHTML = `<div class="total-row"><span>Sous-total</span><strong>${money(subtotal())}</strong></div><div class="total-row"><span>Livraison</span><span>${shipping() ? money(shipping()) : 'Offerte'}</span></div><div class="total-row grand-total"><span>Total</span><span>${money(subtotal() + shipping())}</span></div><p>Prix indicatifs en dirhams marocains.</p><button class="button primary full-width" id="checkout-button">Passer commande <span aria-hidden="true">↗</span></button><p style="text-align:center;margin-bottom:0">Démonstration · Aucun paiement requis</p>`;
   }
   function openCart() {
@@ -225,7 +226,7 @@
     if (quantity) {
       const id = quantity.dataset.quantity;
       const change = Number(quantity.dataset.change);
-      state.cart[id] = Math.min(20, Math.max(0, (state.cart[id] || 0) + change));
+      state.cart[id] = Math.min(maxQuantity, Math.max(0, (state.cart[id] || 0) + change));
       if (!state.cart[id]) delete state.cart[id];
       persist(); renderCart();
       const replacement = $(`[data-quantity="${id}"][data-change="${change}"]`);
