@@ -1,0 +1,8 @@
+{
+  "name": "zitounia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Boutique marocaine d’huile d’olive en français",
+  "type": "module",
+  "scripts": { "start": "node serve.mjs", "check": "node --check app.js" }
+}

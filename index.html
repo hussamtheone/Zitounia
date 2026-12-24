@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="fr-MA">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#38452c">
+  <meta name="description" content="Découvrez les huiles d’olive vierges extra et les coffrets de Zitounia, marque marocaine. Livraison au Maroc.">
+  <title>Zitounia — Huiles d’olive du Maroc</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2338452c'/%3E%3Cpath d='M19 46 44 17M24 39C8 38 12 24 12 24s17-1 12 15M34 28C30 13 45 10 45 10s5 15-11 18M31 33c15-5 20 8 20 8s-15 7-20-8' fill='%23e8e6b4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Aller au contenu</a>
+  <div class="announcement">Livraison au Maroc <span>Offerte dès <b data-threshold>300 DH</b></span> <span aria-hidden="true">↗</span></div>
+  <header class="header">
+    <a class="brand" href="#" aria-label="Accueil Zitounia"><svg viewBox="0 0 40 46" aria-hidden="true"><path d="M9 40 31 7M16 30C3 31 3 17 3 17s16-1 13 13M24 18C19 6 32 2 32 2s5 12-8 16M20 27c13-7 18 5 18 5s-13 8-18-5"/></svg><span>Zitounia<span class="brand-caption">HUILES DU MAROC</span></span></a>
+    <nav class="desktop-nav" aria-label="Navigation principale"><a class="active" href="#collection">La boutique</a><a href="#story">Notre histoire</a><a href="#ritual">En cuisine</a></nav>
+    <div class="header-actions"><button class="icon-button" id="search-toggle" aria-label="Rechercher un produit" data-icon="search"></button><button class="bag-button" id="cart-toggle" aria-label="Ouvrir le panier"><span data-icon="bag"></span><span class="bag-label">Panier</span><span class="bag-count" id="bag-count">0</span></button><button class="icon-button mobile-toggle" id="menu-toggle" aria-label="Ouvrir le menu" aria-expanded="false" data-icon="menu"></button></div>
+  </header>
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Menu mobile" hidden><a href="#collection">La boutique</a><a href="#story">Notre histoire</a><a href="#ritual">En cuisine</a></nav>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy"><div class="eyebrow"><span class="tiny-branch" data-icon="sprout"></span> HUILE D’OLIVE VIERGE EXTRA</div><h1 id="hero-title">Le goût<br>du Maroc<br><em>à votre table.</em></h1><p>Douce ou intense, choisissez votre huile d’olive <br>pour le pain chaud, les salades et les tajines.</p><a class="button primary" href="#collection">Découvrir nos huiles <span aria-hidden="true">↗</span></a><div class="hero-note"><span class="little-line"></span> Deux huiles à découvrir en bouteille de 500 ml.</div></div>
+      <div class="hero-art" id="hero-art" role="img" aria-label="Deux bouteilles d’huile d’olive Zitounia sous un rameau d’olivier"></div>
+      <div class="hero-side-note">ZITOUNIA · HUILES D’OLIVE DU MAROC</div>
+    </section>
+    <div class="values-strip" aria-label="Nos huiles"><span><i data-icon="sprout"></i> Huile vierge extra</span><span><i data-icon="sun"></i> Extraction à froid</span><span><i data-icon="drop"></i> Deux intensités</span><span><i data-icon="heart"></i> À partager</span></div>
+    <section class="collection section" id="collection" aria-labelledby="collection-title"><div class="section-heading"><div><div class="eyebrow">LA BOUTIQUE</div><h2 id="collection-title">La sélection <em>Zitounia</em></h2></div><p>Des huiles pour tous les jours et un coffret à offrir.</p></div><div class="collection-toolbar"><div class="filters" role="group" aria-label="Filtrer les produits"><button class="filter active" data-filter="all" aria-pressed="true">Tout <span>4</span></button><button class="filter" data-filter="oil" aria-pressed="false">Huiles</button><button class="filter" data-filter="gift" aria-pressed="false">Coffrets</button><button class="filter" data-filter="pantry" aria-pressed="false">Accessoires</button></div><label class="sort-label">Trier par <select id="sort-select" aria-label="Trier les produits"><option value="featured">Notre sélection</option><option value="low">Prix croissant</option><option value="high">Prix décroissant</option><option value="name">Nom de A à Z</option></select><span aria-hidden="true">⌄</span></label></div><div class="product-grid" id="product-grid"></div><div class="collection-footnote"><span data-icon="package"></span> Livraison au Maroc · Offerte dès <b data-threshold>300 DH</b></div></section>
+    <section class="story section" id="story" aria-labelledby="story-title"><div class="story-art" id="story-art" role="img" aria-label="Oliveraie au soleil"></div><div class="story-copy"><div class="eyebrow">NOTRE HISTOIRE</div><h2 id="story-title">Une table,<br><em>des souvenirs.</em></h2><p>Au Maroc, il suffit parfois d’un peu de pain chaud et d’une soucoupe d’huile d’olive pour réunir tout le monde autour de la table.</p><p>C’est ce plaisir tout simple qui a inspiré Zitounia. Nous avons imaginé deux huiles pour ces moments partagés, l’une douce et fruitée, l’autre intense et poivrée.</p><a href="#ritual" class="text-link">Nos idées en cuisine <span aria-hidden="true">↗</span></a></div></section>
+    <section class="ritual section" id="ritual" aria-labelledby="ritual-title"><div class="eyebrow">EN CUISINE</div><h2 id="ritual-title">Trois façons de <em>savourer nos huiles</em></h2><div class="ritual-grid"><article><span class="ritual-number">01 / AU PETIT DÉJEUNER</span><h3>Sur du pain chaud</h3><p>Versez La Douce dans une soucoupe. Ajoutez une pincée de thym et trempez-y un morceau de pain encore chaud.</p></article><article><span class="ritual-number">02 / À FEU DOUX</span><h3>Dans un tajine</h3><p>Faites revenir les oignons dans La Douce avant d’ajouter les épices, les légumes et le citron confit.</p></article><article><span class="ritual-number">03 / AU MOMENT DE SERVIR</span><h3>Sur une salade</h3><p>Coupez quelques tomates bien mûres, ajoutez du cumin et terminez par un filet de L’Intense.</p></article></div></section>
+    <section class="closing"><span data-icon="sprout"></span><h2>Plutôt douce <em>ou intense ?</em></h2><a class="button primary" href="#collection">Voir la boutique <span aria-hidden="true">↗</span></a></section>
+  </main>
+  <footer><a class="footer-brand" href="#">Zitounia<span>HUILES DU MAROC</span></a><p>Le goût du Maroc à votre table.</p><div><button class="footer-link" data-info="shipping">Livraison et retours</button><button class="footer-link" data-info="contact">Contact</button></div><div class="footer-bottom"><span>© <span id="year"></span> Zitounia</span><span>Boutique de démonstration · Prix indicatifs en DH</span></div></footer>
+  <div class="overlay" id="overlay" hidden></div>
+  <dialog class="search-dialog" id="search-dialog" aria-labelledby="search-title"><div class="dialog-heading"><h2 id="search-title">Rechercher <em>un produit</em></h2><button class="icon-button" data-close aria-label="Fermer la recherche" data-icon="close"></button></div><label class="search-field"><span data-icon="search"></span><input id="search-input" type="search" placeholder="Huile, coffret, cuillère…" aria-label="Rechercher un produit" autocomplete="off"></label><div id="search-results" class="search-results" aria-live="polite"></div></dialog>
+  <dialog class="product-dialog" id="product-dialog" aria-label="Fiche produit"></dialog>
+  <aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" hidden><div class="drawer-header"><h2 id="cart-title">Votre <em>panier</em> <span id="drawer-count">0</span></h2><button class="icon-button" id="cart-close" aria-label="Fermer le panier" data-icon="close"></button></div><div class="shipping-progress" id="shipping-progress"></div><div class="cart-items" id="cart-items"></div><div class="cart-summary" id="cart-summary"></div></aside>
+  <dialog class="checkout-dialog" id="checkout-dialog" aria-labelledby="checkout-title"></dialog>
+  <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title"></dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
