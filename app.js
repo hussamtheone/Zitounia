@@ -139,12 +139,14 @@
   }
   function openCart() {
     lastCartFocus = document.activeElement;
+    $$('header, nav, main, footer, .skip-link').forEach(el => { el.inert = true; });
     $('#overlay').hidden = false;
     $('#cart-drawer').hidden = false;
     document.body.classList.add('locked');
     $('#cart-close').focus();
   }
   function closeCart(restoreFocus = true) {
+    $$('header, nav, main, footer, .skip-link').forEach(el => { el.inert = false; });
     $('#overlay').hidden = true;
     $('#cart-drawer').hidden = true;
     document.body.classList.remove('locked');
