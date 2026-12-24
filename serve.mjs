@@ -1,7 +1,6 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 
-const port = Number(process.env.PORT || 4173);
 const assets = new Map([
   ['/', 'index.html'],
   ['/index.html', 'index.html'],
@@ -10,7 +9,7 @@ const assets = new Map([
 ]);
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript' };
 
-createServer(async (request, response) => {
+export const server = createServer(async (request, response) => {
   if (!['GET', 'HEAD'].includes(request.method)) {
     response.writeHead(405, { Allow: 'GET, HEAD' }).end();
     return;
@@ -32,4 +31,4 @@ createServer(async (request, response) => {
   } catch {
     response.writeHead(500).end('Erreur de lecture');
   }
-}).listen(port, '127.0.0.1', () => console.log(`Zitounia est disponible sur http://127.0.0.1:${port}`));
+});
