@@ -91,12 +91,19 @@
   $('#story-art').innerHTML = `<svg viewBox="0 0 650 460" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="sky" x2="0" y2="1"><stop stop-color="#e5e4cf"/><stop offset="1" stop-color="#f1e6c9"/></linearGradient></defs><path d="M0 0h650v460H0Z" fill="url(#sky)"/><circle cx="470" cy="104" r="42" fill="#efe4ba"/><path d="M0 242Q90 141 222 219T650 185V460H0Z" fill="#b1b291"/><path d="M0 276q180-105 345 5t305-29v208H0Z" fill="#939e76"/><path d="M0 341q160-79 315-12t335-25v156H0Z" fill="#b6b38a"/><path d="M0 428q188-125 344-66t306 11v87H0Z" fill="#87946a"/><path d="M337 460q-120-79-85-112t103-57" fill="none" stroke="#d8c8a0" stroke-width="31" opacity=".8"/>${tree(94, 274, .57)}${tree(187, 282, .5)}${tree(298, 264, .43)}${tree(422, 296, .53)}${tree(554, 282, .5)}${tree(48, 367, .8)}${tree(158, 388, .9)}${tree(404, 389, .86)}${tree(554, 402, 1.02)}<path d="M0 452q62-26 123-11m328-3q97-11 199 9" fill="none" stroke="#c6c39d" stroke-width="2"/>${oliveBranch('translate(30 5) scale(1.9) rotate(-85)')}<text x="35" y="432" font-family="Arial,sans-serif" font-size="8" letter-spacing="2" fill="#f9f5e5">AU CŒUR DES OLIVERAIES</text></svg>`;
 
   function renderProducts() {
-    let visible = products.filter(product => activeFilter === 'all' || product.category === activeFilter);
+    const visible = products.filter(product => {
+      if (activeFilter === 'favorites') return state.favorites.includes(product.id);
+      return activeFilter === 'all' || product.category === activeFilter;
+    });
     if (sort === 'low') visible.sort((a, b) => a.price - b.price);
     if (sort === 'high') visible.sort((a, b) => b.price - a.price);
     if (sort === 'name') visible.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     $('#catalog-count').textContent = products.length;
     $('#catalog-status').textContent = visible.length + (visible.length === 1 ? ' produit' : ' produits');
+    if (!visible.length) {
+      $('#product-grid').innerHTML = '<p class="empty-favorites">Aucun favori. Cliquez sur le cœur d’un produit pour le retrouver ici.</p>';
+      return;
+    }
     $('#product-grid').innerHTML = visible.map((product, index) => `<article class="product-card" style="animation-delay:${index * 35}ms"><div class="product-visual"><a href="#product-${product.id}" data-product="${product.id}" aria-label="Voir la fiche de ${product.name}">${productArt(product)}</a><span class="product-tag ${index === 0 ? 'green' : ''}">${product.tag}</span><button class="icon-button wishlist ${state.favorites.includes(product.id) ? 'saved' : ''}" data-favorite="${product.id}" aria-label="${state.favorites.includes(product.id) ? 'Retirer des favoris ·' : 'Ajouter aux favoris ·'} ${product.name}" aria-pressed="${state.favorites.includes(product.id)}">${icon('heart')}</button></div><p class="product-type">${product.type}</p><div class="product-title-row"><h3><a href="#product-${product.id}" data-product="${product.id}">${product.name}</a></h3><span class="product-price">${money(product.price)}</span></div><p class="product-description">${product.description}</p><div class="product-bottom"><span class="product-size">${product.size.split(' / ')[0]}</span><button class="add-button" data-add="${product.id}" aria-label="Ajouter au panier · ${product.name}">Ajouter au panier <span aria-hidden="true">+</span></button></div></article>`).join('');
   }
   function setQuantity(id, quantity) {
@@ -226,6 +233,11 @@
       const saved = state.favorites.includes(id);
       state.favorites = saved ? state.favorites.filter(value => value !== id) : [...state.favorites, id];
       persist();
+      if (activeFilter === 'favorites') {
+        renderProducts();
+        $('[data-filter="favorites"]').focus();
+        return;
+      }
       favorite.classList.toggle('saved', !saved);
       favorite.setAttribute('aria-pressed', String(!saved));
       favorite.setAttribute('aria-label', `${saved ? 'Ajouter aux favoris ·' : 'Retirer des favoris ·'} ${byId(id).name}`);
