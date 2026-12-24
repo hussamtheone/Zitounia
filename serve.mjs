@@ -11,6 +11,10 @@ const assets = new Map([
 const types = { html: 'text/html', css: 'text/css', js: 'text/javascript' };
 
 createServer(async (request, response) => {
+  if (!['GET', 'HEAD'].includes(request.method)) {
+    response.writeHead(405, { Allow: 'GET, HEAD' }).end();
+    return;
+  }
   try {
     const { pathname } = new URL(request.url, 'http://localhost');
     const file = assets.get(pathname);
@@ -21,9 +25,10 @@ createServer(async (request, response) => {
     const body = await readFile(new URL(file, import.meta.url));
     response.writeHead(200, {
       'Content-Type': types[file.split('.').pop()] + '; charset=utf-8',
+      'Content-Length': body.length,
       'Cache-Control': 'no-cache'
     });
-    response.end(body);
+    response.end(request.method === 'HEAD' ? undefined : body);
   } catch {
     response.writeHead(500).end('Erreur de lecture');
   }
