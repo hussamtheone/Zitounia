@@ -44,3 +44,17 @@
 .empty-favorites{grid-column:1/-1;padding:24px 0;line-height:1.6}
 
 @media(prefers-reduced-motion:reduce){.button.primary:hover,.product-visual:hover>a>svg{transform:none}}
+
+@media(max-width:760px){
+  .filter,.add-button,.quantity button,.remove-item,.wishlist,.bag-button,.icon-button{min-height:44px}
+  .wishlist,.icon-button,.quantity button{min-width:44px}
+  .cart-item-meta{row-gap:4px}
+  .filters{justify-content:flex-start;gap:2px}
+  .wishlist{background:transparent}
+  .wishlist.saved{background:#e3e7d6}
+  .product-tag{max-width:calc(100% - 54px)}
+}
+@media(max-width:365px){
+  .header{padding-inline:3%}
+  .brand-caption{letter-spacing:.6px}
+}
