@@ -1,23 +1,30 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
-import { fileURLToPath } from 'node:url';
-import { extname, resolve, sep } from 'node:path';
 
-const root = fileURLToPath(new URL('.', import.meta.url));
 const port = Number(process.env.PORT || 4173);
-const mime = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.svg': 'image/svg+xml', '.json': 'application/json' };
+const assets = new Map([
+  ['/', 'index.html'],
+  ['/index.html', 'index.html'],
+  ['/app.js', 'app.js'],
+  ['/styles.css', 'styles.css']
+]);
+const types = { html: 'text/html', css: 'text/css', js: 'text/javascript' };
+
 createServer(async (request, response) => {
   try {
-    const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
-    const path = resolve(root, '.' + (pathname === '/' ? '/index.html' : pathname));
-    if (!path.startsWith(root.endsWith(sep) ? root : root + sep)) {
-      response.writeHead(403).end('Accès interdit');
+    const { pathname } = new URL(request.url, 'http://localhost');
+    const file = assets.get(pathname);
+    if (!file) {
+      response.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Page introuvable');
       return;
     }
-    const body = await readFile(path);
-    response.writeHead(200, { 'Content-Type': mime[extname(path)] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
+    const body = await readFile(new URL(file, import.meta.url));
+    response.writeHead(200, {
+      'Content-Type': types[file.split('.').pop()] + '; charset=utf-8',
+      'Cache-Control': 'no-cache'
+    });
     response.end(body);
   } catch {
-    response.writeHead(404, { 'Content-Type': 'text/plain' }).end('Page introuvable');
+    response.writeHead(500).end('Erreur de lecture');
   }
 }).listen(port, '127.0.0.1', () => console.log(`Zitounia est disponible sur http://127.0.0.1:${port}`));
