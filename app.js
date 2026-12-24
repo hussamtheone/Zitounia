@@ -282,19 +282,24 @@
   $('#search-toggle').addEventListener('click', () => { $('#search-input').value = ''; renderSearch(); openDialog($('#search-dialog')); $('#search-input').focus(); });
   $('#search-input').addEventListener('input', renderSearch);
   $('#checkout-dialog').addEventListener('submit', event => { if (event.target.id === 'checkout-form') completeOrder(event); });
-  $('#menu-toggle').addEventListener('click', () => {
-    const open = $('#mobile-nav').hidden;
+  function setMenu(open) {
     $('#mobile-nav').hidden = !open;
-    $('#menu-toggle').setAttribute('aria-expanded', String(open));
-    $('#menu-toggle').setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
-    $('#menu-toggle').innerHTML = icon(open ? 'close' : 'menu');
+    const toggle = $('#menu-toggle');
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Fermer le menu' : 'Ouvrir le menu');
+    toggle.innerHTML = icon(open ? 'close' : 'menu');
+  }
+  $('#menu-toggle').addEventListener('click', () => setMenu($('#mobile-nav').hidden));
+  document.addEventListener('click', event => {
+    if (!$('#mobile-nav').hidden && !event.target.closest('#menu-toggle')) setMenu(false);
+  }, true);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && !$('#mobile-nav').hidden) {
+      setMenu(false);
+      $('#menu-toggle').focus();
+    }
   });
-  $$('#mobile-nav a').forEach(link => link.addEventListener('click', () => {
-    $('#mobile-nav').hidden = true;
-    $('#menu-toggle').setAttribute('aria-expanded', 'false');
-    $('#menu-toggle').setAttribute('aria-label', 'Ouvrir le menu');
-    $('#menu-toggle').innerHTML = icon('menu');
-  }));
+  matchMedia('(min-width: 761px)').addEventListener('change', () => setMenu(false));
   document.addEventListener('keydown', event => {
     if ($('#cart-drawer').hidden) return;
     if (event.key === 'Escape') { event.preventDefault(); closeCart(); }
