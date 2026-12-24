@@ -42,3 +42,5 @@
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 .empty-favorites{grid-column:1/-1;padding:24px 0;line-height:1.6}
+
+@media(prefers-reduced-motion:reduce){.button.primary:hover,.product-visual:hover>a>svg{transform:none}}

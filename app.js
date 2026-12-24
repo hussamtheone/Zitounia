@@ -270,8 +270,8 @@
     const closer = event.target.closest('[data-close]');
     if (closer) { closeDialog(closer.closest('dialog')); return; }
     if (event.target.closest('#checkout-button')) { checkout(); return; }
-    if (event.target.closest('#empty-continue')) { closeCart(); $('#collection').scrollIntoView({ behavior: 'smooth' }); return; }
-    if (event.target.closest('[data-finish]')) { closeDialog($('#checkout-dialog')); $('#collection').scrollIntoView({ behavior: 'smooth' }); return; }
+    if (event.target.closest('#empty-continue')) { closeCart(); $('#collection').scrollIntoView({ behavior: 'auto' }); return; }
+    if (event.target.closest('[data-finish]')) { closeDialog($('#checkout-dialog')); $('#collection').scrollIntoView({ behavior: 'auto' }); return; }
     const information = event.target.closest('[data-info]');
     if (information) info(information.dataset.info);
   });
