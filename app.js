@@ -94,12 +94,17 @@
     if (sort === 'name') visible.sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     $('#product-grid').innerHTML = visible.map((product, index) => `<article class="product-card" style="animation-delay:${index * 35}ms"><div class="product-visual"><a href="#product-${product.id}" data-product="${product.id}" aria-label="Voir la fiche de ${product.name}">${productArt(product)}</a><span class="product-tag ${index === 0 ? 'green' : ''}">${product.tag}</span><button class="icon-button wishlist ${state.favorites.includes(product.id) ? 'saved' : ''}" data-favorite="${product.id}" aria-label="${state.favorites.includes(product.id) ? 'Retirer des favoris ·' : 'Ajouter aux favoris ·'} ${product.name}" aria-pressed="${state.favorites.includes(product.id)}">${icon('heart')}</button></div><p class="product-type">${product.type}</p><div class="product-title-row"><h3><a href="#product-${product.id}" data-product="${product.id}">${product.name}</a></h3><span class="product-price">${money(product.price)}</span></div><p class="product-description">${product.description}</p><div class="product-bottom"><span class="product-size">${product.size.split(' / ')[0]}</span><button class="add-button" data-add="${product.id}" aria-label="Ajouter au panier · ${product.name}">Ajouter au panier <span aria-hidden="true">+</span></button></div></article>`).join('');
   }
+  function setQuantity(id, quantity) {
+    if (!byId(id) || !Number.isInteger(quantity)) return;
+    if (quantity <= 0) delete state.cart[id];
+    else state.cart[id] = Math.min(maxQuantity, quantity);
+    persist();
+    renderCart();
+  }
   function addToCart(id) {
     if (!byId(id)) return;
     if ((state.cart[id] || 0) >= maxQuantity) { toast('Limite de ' + maxQuantity + ' unités par article.'); return; }
-    state.cart[id] = (state.cart[id] || 0) + 1;
-    persist();
-    renderCart();
+    setQuantity(id, (state.cart[id] || 0) + 1);
     toast(`Dans votre panier · ${byId(id).name}`);
   }
   function renderCart() {
@@ -226,15 +231,13 @@
     if (quantity) {
       const id = quantity.dataset.quantity;
       const change = Number(quantity.dataset.change);
-      state.cart[id] = Math.min(maxQuantity, Math.max(0, (state.cart[id] || 0) + change));
-      if (!state.cart[id]) delete state.cart[id];
-      persist(); renderCart();
+      setQuantity(id, (state.cart[id] || 0) + change);
       const replacement = $(`[data-quantity="${id}"][data-change="${change}"]`);
       (replacement && !replacement.disabled ? replacement : $('#cart-close')).focus();
       return;
     }
     const remove = event.target.closest('[data-remove]');
-    if (remove) { delete state.cart[remove.dataset.remove]; persist(); renderCart(); $('#cart-close').focus(); return; }
+    if (remove) { setQuantity(remove.dataset.remove, 0); $('#cart-close').focus(); return; }
     const closer = event.target.closest('[data-close]');
     if (closer) { closeDialog(closer.closest('dialog')); return; }
     if (event.target.closest('#checkout-button')) { checkout(); return; }
