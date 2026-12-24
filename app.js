@@ -117,6 +117,7 @@
     $('#shipping-progress').innerHTML = `${remaining ? `Encore ${money(remaining)} pour profiter de la livraison offerte.` : 'Vous bénéficiez de la livraison offerte.'}<div class="progress-track"><div style="width:${Math.min(100, subtotal() / freeFrom * 100)}%"></div></div>`;
     if (!count) {
       $('#cart-items').innerHTML = `<div class="empty-cart">${icon('bag')}<h3>Votre panier est vide.</h3><p>Découvrez nos huiles et nos coffrets.</p><button class="button primary" id="empty-continue">Voir la boutique ↗</button></div>`;
+      $('#cart-summary').replaceChildren();
       $('#cart-summary').hidden = true;
       return;
     }
@@ -233,11 +234,11 @@
       const change = Number(quantity.dataset.change);
       setQuantity(id, (state.cart[id] || 0) + change);
       const replacement = $(`[data-quantity="${id}"][data-change="${change}"]`);
-      (replacement && !replacement.disabled ? replacement : $('#cart-close')).focus();
+      (replacement && !replacement.disabled ? replacement : (replacement?.closest('.quantity').querySelector('button:enabled') || $('#empty-continue') || $('#cart-close'))).focus();
       return;
     }
     const remove = event.target.closest('[data-remove]');
-    if (remove) { setQuantity(remove.dataset.remove, 0); $('#cart-close').focus(); return; }
+    if (remove) { setQuantity(remove.dataset.remove, 0); ($('#empty-continue') || $('#cart-close')).focus(); return; }
     const closer = event.target.closest('[data-close]');
     if (closer) { closeDialog(closer.closest('dialog')); return; }
     if (event.target.closest('#checkout-button')) { checkout(); return; }
