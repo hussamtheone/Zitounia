@@ -51,7 +51,10 @@
   function persist() { try { localStorage.setItem(storageKey, JSON.stringify(state)); } catch { /* Storage is optional. */ } }
   function toast(message) {
     clearTimeout(toastTimer);
-    $('#toast').textContent = message;
+    const container = $('dialog[open]') || document.body;
+    const notice = $('#toast');
+    if (notice.parentElement !== container) container.append(notice);
+    notice.textContent = message;
     $('#toast').classList.add('visible');
     toastTimer = setTimeout(() => $('#toast').classList.remove('visible'), 2800);
   }
@@ -140,11 +143,17 @@
   }
   function openDialog(dialog) {
     if (!$('#cart-drawer').hidden) closeCart(false);
+    document.body.append($('#toast'));
+    $('#toast').classList.remove('visible');
     dialog.showModal();
     document.body.classList.add('locked');
   }
   function cleanUpDialog(dialog) {
     if (dialog.open) return;
+    if (dialog.contains($('#toast'))) {
+      $('#toast').classList.remove('visible');
+      document.body.append($('#toast'));
+    }
     if (!document.querySelector('dialog[open]') && $('#cart-drawer').hidden) document.body.classList.remove('locked');
     if (dialog.id === 'checkout-dialog') {
       dialog.innerHTML = '';
