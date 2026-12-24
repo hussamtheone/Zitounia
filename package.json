@@ -4,5 +4,10 @@
   "private": true,
   "description": "Boutique marocaine d’huile d’olive en français",
   "type": "module",
-  "scripts": { "start": "node start.mjs", "check": "node --check app.js" }
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node start.mjs",
+    "check": "node --check app.js && node --check serve.mjs && node --check start.mjs",
+    "test": "node --test"
+  }
 }
